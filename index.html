@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大有文化</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #c9a96e;
+    --dark: #1c1c1c;
+    --light: #f8f5f0;
+    --white: #ffffff;
+    --text: #333333;
+    --text-light: #666666;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    color: var(--text);
+    line-height: 1.8;
+    background: var(--white);
+  }
+
+  /* ---- nav ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 60px; height: 72px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+  .logo { font-size: 24px; font-weight: 700; color: var(--dark); letter-spacing: 4px; }
+  .logo span { color: var(--primary); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 14px;
+    letter-spacing: 2px; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+
+  /* ---- hero ---- */
+  .hero {
+    height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    background: linear-gradient(135deg, #f8f5f0 0%, #e8e0d5 50%, #f8f5f0 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(201,169,110,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -20px); }
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 { font-size: 56px; font-weight: 300; letter-spacing: 12px; color: var(--dark); }
+  .hero h1 strong { font-weight: 700; color: var(--primary); }
+  .hero .subtitle { font-size: 16px; color: var(--text-light); margin-top: 20px; letter-spacing: 6px; }
+  .hero .divider { width: 60px; height: 2px; background: var(--primary); margin: 32px auto; }
+  .hero .desc { font-size: 15px; color: var(--text-light); max-width: 480px; letter-spacing: 2px; }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-light); font-size: 11px; letter-spacing: 3px;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 40px; background: var(--primary);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ---- sections ---- */
+  section { padding: 120px 60px; }
+
+  .section-label { font-size: 12px; letter-spacing: 4px; color: var(--primary); text-transform: uppercase; }
+  .section-title { font-size: 36px; font-weight: 300; letter-spacing: 6px; margin: 12px 0 24px; color: var(--dark); }
+  .section-desc { font-size: 15px; color: var(--text-light); max-width: 600px; }
+
+  /* ---- about ---- */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    margin-top: 60px; align-items: center;
+  }
+  .about-text p { margin-bottom: 16px; font-size: 15px; color: var(--text-light); }
+  .about-image {
+    height: 400px; background: linear-gradient(135deg, #e8e0d5, #f0ebe0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; color: var(--primary); letter-spacing: 8px;
+    border-radius: 4px;
+  }
+
+  /* ---- values ---- */
+  #values { background: var(--light); }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px;
+  }
+  .value-card {
+    background: var(--white); padding: 48px 36px; border-radius: 4px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .value-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .value-icon { font-size: 32px; margin-bottom: 20px; }
+  .value-card h3 { font-size: 18px; font-weight: 500; letter-spacing: 3px; margin-bottom: 12px; }
+  .value-card p { font-size: 14px; color: var(--text-light); }
+
+  /* ---- services ---- */
+  #services { background: var(--white); }
+  .services-list { margin-top: 60px; }
+  .service-item {
+    display: flex; align-items: center; gap: 40px;
+    padding: 36px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .service-num { font-size: 13px; color: var(--primary); min-width: 40px; letter-spacing: 2px; }
+  .service-item h3 { font-size: 20px; font-weight: 500; letter-spacing: 3px; min-width: 180px; }
+  .service-item p { font-size: 14px; color: var(--text-light); flex: 1; }
+
+  /* ---- contact ---- */
+  #contact { background: var(--dark); color: rgba(255,255,255,0.7); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--primary); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px;
+  }
+  .contact-info p { margin-bottom: 12px; font-size: 15px; }
+  .contact-info strong { color: var(--primary); font-weight: 500; }
+
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 14px 0; margin-bottom: 24px;
+    background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color 0.3s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-bottom-color: var(--primary);
+  }
+  .contact-form textarea { resize: vertical; min-height: 80px; }
+  .btn {
+    display: inline-block; padding: 14px 40px;
+    background: transparent; border: 1px solid var(--primary);
+    color: var(--primary); font-size: 13px; letter-spacing: 3px;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+  }
+  .btn:hover { background: var(--primary); color: var(--dark); }
+
+  /* ---- footer ---- */
+  footer {
+    text-align: center; padding: 32px 60px;
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.4); font-size: 12px; letter-spacing: 2px;
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero h1 { font-size: 32px; letter-spacing: 6px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .values-grid { grid-template-columns: 1fr; }
+    .about-image { height: 240px; }
+    .service-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- nav -->
+<nav id="nav">
+  <div class="logo">大有<span>文化</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">关于我们</a></li>
+    <li><a href="#values">核心理念</a></li>
+    <li><a href="#services">业务范围</a></li>
+    <li><a href="#contact">联系我们</a></li>
+  </ul>
+</nav>
+
+<!-- hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>大有<strong>文化</strong></h1>
+    <p class="subtitle">DA YOU CULTURE</p>
+    <div class="divider"></div>
+    <p class="desc">传承文化之美 &nbsp;·&nbsp; 创造时代价值</p>
+  </div>
+  <div class="scroll-hint">向下探索</div>
+</section>
+
+<!-- about -->
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">关于我们</h2>
+  <p class="section-desc">大有文化是一家专注于文化创意与品牌传播的综合性公司，致力于挖掘传统文化的当代价值。</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>大有文化成立于 2020 年，总部位于北京。我们以「大而有容、文以化成」为核心理念，深耕文化内容创作、品牌文化策略、艺术展览策划等领域。</p>
+      <p>团队汇聚了来自文化研究、设计、传媒等多元领域的专业人才，凭借对东方美学的深刻理解与国际化视野，为政府机构、商业品牌、文化空间提供高品质的文化解决方案。</p>
+      <p>我们相信，文化的力量在于连接过去与未来。每一次创作，都是对传统的致敬与当代的探索。</p>
+    </div>
+    <div class="about-image">大有</div>
+  </div>
+</section>
+
+<!-- values -->
+<section id="values">
+  <p class="section-label">Values</p>
+  <h2 class="section-title">核心理念</h2>
+  <p class="section-desc">四个关键词，定义我们做事的方式与标准。</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">&#x25E6;</div>
+      <h3>文化深耕</h3>
+      <p>深入挖掘在地文化脉络，每一个项目都建立在对文化的严谨研究与敬畏之上。</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">&#x25E7;</div>
+      <h3>创意驱动</h3>
+      <p>以国际前沿的创意方法论，为传统文化注入符合当代审美的表达方式。</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">&#x25C8;</div>
+      <h3>品质至上</h3>
+      <p>从策划到执行，每一个细节都经过精心打磨，确保交付的每一件作品经得起时间检验。</p>
+    </div>
+  </div>
+</section>
+
+<!-- services -->
+<section id="services">
+  <p class="section-label">Services</p>
+  <h2 class="section-title">业务范围</h2>
+  <div class="services-list">
+    <div class="service-item">
+      <span class="service-num">01</span>
+      <h3>品牌文化策略</h3>
+      <p>为企业量身定制品牌文化体系，包括品牌故事、视觉识别、文化手册等，让品牌拥有灵魂。</p>
+    </div>
+    <div class="service-item">
+      <span class="service-num">02</span>
+      <h3>内容创意制作</h3>
+      <p>纪录片、短视频、图文内容、出版物……用多元媒介讲述动人的文化故事。</p>
+    </div>
+    <div class="service-item">
+      <span class="service-num">03</span>
+      <h3>艺术展览策划</h3>
+      <p>从策展理念到空间设计，打造沉浸式的文化体验展览，连接艺术与公众。</p>
+    </div>
+    <div class="service-item">
+      <span class="service-num">04</span>
+      <h3>文化活动全案</h3>
+      <p>文化节、论坛、发布会、研学项目的一站式策划与执行，让每一场活动成为城市记忆。</p>
+    </div>
+  </div>
+</section>
+
+<!-- contact -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">联系我们</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>如果您有合作意向或任何问题，<br>欢迎随时与我们联系。</p>
+      <p style="margin-top:24px;"><strong>邮箱</strong><br>contact@dayouwenhua.com</p>
+      <p><strong>电话</strong><br>+86 10 8888 6666</p>
+      <p><strong>地址</strong><br>北京市朝阳区文化创意产业园 88 号</p>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <input type="text" placeholder="您的姓名">
+      <input type="email" placeholder="电子邮箱">
+      <textarea placeholder="留言内容"></textarea>
+      <button type="submit" class="btn">发送消息</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  &copy; 2024 大有文化 DA YOU CULTURE. All rights reserved.
+</footer>
+
+<script>
+  // nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
